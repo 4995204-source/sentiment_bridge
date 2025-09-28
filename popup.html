@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Sentiment Analysis Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet" />
+</head>
+<body id="popupPage" style="width: 460px; height: 460px; overflow-y: auto;">
+  <header>
+    <h1>Sentiment Dashboard</h1>
+  </header>
+
+  <div class="stats">
+    <div class="card">
+      <h3>Total Comments</h3>
+      <p id="totalComments">0</p>
+    </div>
+    <div class="card">
+      <h3>Satisfied</h3>
+      <p id="satisfiedCount">0</p>
+    </div>
+    <div class="card">
+      <h3>Non-Satisfied</h3>
+      <p id="nonsatisfiedCount">0</p>
+    </div>
+    <div class="card">
+      <h3>Neutral</h3>
+      <p id="neutralCount">0</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="scanBtn">🔍 Scan Page</button>
+    <button id="downloadBtn">⭳ Download CSV</button>
+    <button id="reportBtn">📊 Open Report</button>
+  </div>
+
+  <!-- ✅ NEW: Wrapped progress info in a container -->
+  <div class="progress-section">
+    <div id="scanInfo">No scan yet.</div>
+    <div id="progressInfo">Progress 0%</div>
+    <div id="progressBarContainer"><div id="progressBar"></div></div>
+  </div>
+
+  <h3>Visual Summary</h3>
+  <canvas id="pieChart" width="320" height="250"></canvas>
+  <canvas id="barChart" width="320" height="250"></canvas>
+
+  <h3>Comments</h3>
+  <div class="table-wrapper">
+    <table id="commentsTable">
+      <thead>
+        <tr>
+          <th>Comment</th>
+          <th>Sentiment</th>
+          <th>Score</th>
+          <th>Summary</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="suggestion-box" id="suggestionBox"></div>
+
+  <footer>
+    <p>&copy; 2025 SIH Team – All rights reserved.</p>
+  </footer>
+
+  <script src="chart.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Feedback Analyzer",
+  "version": "2.2",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*",
+    "https://api-inference.huggingface.co/*",
+    "https://api.deepai.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*",
+        "https://www.youtube.com/*"
+      ],
+      "js": ["content_script.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

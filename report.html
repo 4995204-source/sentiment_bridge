@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scan Report</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body id="reportPage">
+  <!-- ✅ Added header for styling -->
+  <header>
+    <h1>Scan Report</h1>
+  </header>
+
+  <!-- ✅ Added .stats class for correct styling -->
+  <div class="stats" id="statsContainer">
+    <div class="card">
+      <h3>Total Comments</h3>
+      <p id="totalComments">0</p>
+    </div>
+    <div class="card">
+      <h3>Satisfied</h3>
+      <p id="satisfiedCount">0</p>
+    </div>
+    <div class="card">
+      <h3>Non-Satisfied</h3>
+      <p id="nonsatisfiedCount">0</p>
+    </div>
+    <div class="card">
+      <h3>Neutral</h3>
+      <p id="neutralCount">0</p>
+    </div>
+  </div>
+
+  <!-- ✅ Wrapped charts in .charts and .chart-container for layout -->
+  <div class="charts">
+    <div class="chart-container">
+      <canvas id="pieChart" aria-label="Sentiment Pie Chart" role="img"></canvas>
+    </div>
+    <div class="chart-container">
+      <canvas id="barChart" aria-label="Sentiment Bar Chart" role="img"></canvas>
+    </div>
+  </div>
+
+  <h3 style="text-align:center;">Comments</h3>
+  <table id="commentsTable" border="1" cellpadding="6" cellspacing="0">
+    <thead>
+      <tr>
+        <th>Comment</th>
+        <th>Sentiment</th>
+        <th>Score</th>
+        <th>Summary</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <footer>
+    <p>&copy; 2025 SIH Team – All rights reserved.</p>
+  </footer>
+    <!-- ✅ Local Chart.js -->
+  <script src="chart.min.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>
